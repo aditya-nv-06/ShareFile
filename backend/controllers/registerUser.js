@@ -1,7 +1,10 @@
 import { UserModel } from "../models/UserModel.js";
 import { userSchema } from "../types.js";
+import dotenv from 'dotenv';
 
-const secret = "aditya"
+dotenv.config();
+
+const secret = process.env.JWT_SECRET;
 
 const registerUser = async (req,res) =>{
     try{

@@ -1,5 +1,7 @@
 import jwt from 'jsonwebtoken'
+import dotenv from 'dotenv';
 
+dotenv.config();
 
 function verifyJwt(token,secret){
     const verify = jwt.verify(token,secret);
@@ -10,7 +12,7 @@ function verifyJwt(token,secret){
 const verify = async (req,res,next) =>{
     const token = req.headers["authorization"]
 
-    const validToken = verifyJwt(token,"aditya");
+    const validToken = verifyJwt(token,process.env.JWT_SECRET);
 
     if(!validToken){
         return res.status(404).json(

@@ -11,16 +11,16 @@ import { deleteUserPost } from './controllers/deletePost.js';
 import { uploadMiddle } from './middleware/multer.js';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import dotenv from 'dotenv';
 
-
-
+dotenv.config();
 
 const app = express();
 
-const url = "mongodb://localhost:27017/"
+const url = process.env.MONGODB_URL;
 
 const corsOptions = {
-    origin: 'http://localhost:5173',  
+    origin: process.env.CORS_ORIGIN,  
     credentials: true,                
     optionsSuccessStatus: 200,        
     allowedHeaders: ['Content-Type', 'Authorization'] 
@@ -63,7 +63,9 @@ connectDb(url).then(()=>{
     console.error(err)
 })
 
-app.listen(3000,()=>{
-    console.log("Server is started in 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT,()=>{
+    console.log(`Server is started in ${PORT}`);
 })
 

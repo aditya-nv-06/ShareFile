@@ -1,7 +1,9 @@
 import { UserModel } from "../models/UserModel.js";
 import { loginSchema } from "../types.js"
 import { signJwt } from "../utils/signjwt.js";
+import dotenv from 'dotenv';
 
+dotenv.config();
 
 const LoginUser = async(req,res)=>{
     try{
@@ -26,7 +28,7 @@ const LoginUser = async(req,res)=>{
             msg:"User should be registered first"
         })
     }else{
-        const token  = signJwt({username},"aditya");
+        const token  = signJwt({username},process.env.JWT_SECRET);
         return res.status(200).json({
             msg:"User Logged in",
             loginTime: new Date().toLocaleTimeString(),
